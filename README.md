@@ -1,114 +1,154 @@
-# Polyglot Engine
-### A Multilingual Translation and Speech Synthesis System
+<div align="center">
 
-**Polyglot Engine** is a Python-based multilingual language processing application designed to facilitate cross-lingual communication through automated text translation and speech synthesis.
+<h1>Polyglot Engine</h1>
 
-The system integrates translation services with text-to-speech capabilities, providing a unified interface for transforming written content between languages and generating corresponding speech output.
+<p><strong>Type a sentence. Pick a language. Read it and hear it.</strong></p>
 
-Built around Python, Streamlit, deep-translator, and Google Text-to-Speech (gTTS), Polyglot Engine combines language translation and speech generation within a single application workflow.
+<p>A small web app that translates text between English, French, Spanish, German, Yoruba, Igbo and Hausa, then speaks the result out loud.</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/App-Streamlit-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License">
+</p>
+
+</div>
+
+![Polyglot Engine app](docs/screenshot.png)
 
 ---
 
-## Core Capabilities
+## What is Polyglot Engine?
 
-- **Multilingual Translation:** Translates text between multiple supported languages through integrated translation services.
-- **Speech Synthesis:** Converts translated text into speech using text-to-speech technology.
-- **Interactive Processing Interface:** Provides an accessible interface for submitting text, selecting languages, and accessing translation results.
-- **Integrated Language Workflow:** Combines translation and audio generation into a unified application experience.
+Polyglot Engine is a translator you use in your web browser.
 
-## System Architecture
+You type some words, choose the language they are written in, choose the language you want, and press **Translate**. The translated words appear on the screen, and a small audio player lets you listen to them.
 
-Polyglot Engine brings together three primary application layers:
+It is a good first project for learning how a Python program can talk to online services and show the answer on a web page.
 
-| Component | Responsibility | Technology |
-|---|---|---|
-| Presentation Layer | User interaction and application interface | Streamlit |
-| Translation Layer | Cross-language text translation | deep-translator |
-| Speech Generation Layer | Text-to-speech conversion | gTTS |
+## How it works
 
-### Processing Workflow
-
-The application follows a translation-to-speech processing workflow:
-
-1. **Input Acquisition:** Receives the source text and selected language configuration.
-2. **Translation Processing:** Passes the text to the translation backend for conversion into the target language.
-3. **Result Generation:** Returns the translated text to the application interface.
-4. **Speech Synthesis:** Processes the translated text through the speech generation component to produce audio output.
+1. **You type** some text and pick a "from" language and a "to" language.
+2. **Google Translate** turns the text into the new language. Polyglot Engine reaches it through a Python library called `deep-translator`.
+3. **Google Text-to-Speech** turns the translated text into a sound file. The library for that is called `gTTS`.
+4. **Streamlit** shows the text and the audio player on a web page.
 
 ```mermaid
-flowchart TD
-    A[User Input] --> B[Streamlit Interface]
-    B --> C[Translation Processing]
-    C --> D[Translation Backend]
-    D --> E[Translated Text]
-    E --> F[Speech Synthesis]
-    F --> G[gTTS]
-    G --> H[Audio Output]
+flowchart LR
+    A[You type text] --> B[Streamlit page]
+    B --> C[deep-translator<br/>Google Translate]
+    C --> D[Translated text]
+    D --> E[gTTS<br/>Google Text-to-Speech]
+    E --> F[Audio player]
 ```
 
-## Technology Stack
+Everything is in one file, [`translator_app.py`](translator_app.py), about 65 lines long. It is easy to read.
 
-| Technology | Application |
-|---|---|
-| Python | Core application development |
-| Streamlit | Interactive application interface |
-| deep-translator | Translation service integration |
-| gTTS | Speech synthesis and audio generation |
+## Languages you can pick
 
-## Getting Started
+| Language | Language | Language | Language |
+|---|---|---|---|
+| English | French | Spanish | German |
+| Yoruba | Igbo | Hausa | |
 
-### Prerequisites
+Want another language? Add one more line to the `languages` list in `translator_app.py`, using the language's short code (for example `"Italian": "it"`).
 
-- Python 3.8 or later
-- pip package manager
-- Internet connectivity for the integrated translation and speech services
+## Quick start
 
-### Installation
+You need:
 
-Clone the repository:
+- Python 3.10 or newer (tested on Python 3.13)
+- `pip` (it comes with Python)
+- Git
+- An internet connection, because the translating and speaking are done by Google's online services
 
-```bash
-git clone <repository-url>
-```
-
-Navigate into the project directory:
+### 1. Download the project
 
 ```bash
+git clone https://github.com/samueladebisi-dev/Polyglot-Engine.git
 cd Polyglot-Engine
 ```
 
-Install the required dependencies:
+### 2. Make a virtual environment
+
+A virtual environment keeps this project's packages away from your other Python projects.
+
+**macOS / Linux**
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+source .venv/bin/activate
 ```
 
-### Launch the Application
+**Windows PowerShell**
 
-Start the Streamlit application:
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install what the app needs
+
+```bash
+pip install streamlit deep-translator gTTS
+```
+
+The repository also has a `requirements.txt` with an exact list of versions. You can use it instead (`pip install -r requirements.txt`), but it is much longer because it also contains tools the app does not need, such as Jupyter.
+
+### 4. Run it
 
 ```bash
 streamlit run translator_app.py
 ```
 
-Once launched, Streamlit will provide a local application URL through which the interface can be accessed.
+Streamlit prints a web address, usually http://localhost:8501. Open it in your browser. Keep the terminal window open while you use the app. Press `Ctrl+C` in the terminal to stop it.
 
-## Technical Considerations
+## How to use it
 
-- Translation availability and output quality depend on the configured translation provider.
-- Language availability may vary across the integrated translation and speech services.
-- Translation and speech synthesis require connectivity to their respective external services.
-- The application currently relies on integrated third-party services rather than independently trained translation or speech models.
+1. Type or paste your text into the big box.
+2. Choose the **Source Language** (the language you wrote in).
+3. Choose the **Target Language** (the language you want).
+4. Press **Translate**.
+5. Read the result, and press play on the audio player to hear it.
+6. Press **Clear** to start again.
 
-## Project Scope
+If you press Translate with an empty box, the app asks you to enter some text. If the online service cannot be reached, it shows "Translation failed. Try again."
 
-Polyglot Engine brings together multilingual text translation and speech synthesis in a single Python application.
+## Things to know
 
-Its architecture provides a foundation for exploring language-processing workflows and can be extended with additional capabilities, including language detection, translation evaluation, multilingual document processing, and more advanced speech-generation systems.
+- **Needs the internet.** Translating and speaking both use Google's online services. With no connection, translation fails.
+- **The voice is English.** The audio is made with gTTS's default settings, which use an English voice. Text translated into French, Yoruba or another language is therefore read with English pronunciation. Making the voice match the target language would need a small code change.
+- **Machine translation can be wrong.** It is good for everyday sentences. For anything important, ask a person who speaks the language.
+- **Audio can be missing.** If gTTS cannot make audio for some text, the app shows "Audio not available for this language".
+- **Not your own AI.** The app does not contain a translation model. It sends your text to Google's services, so do not type private information into it.
 
----
+## What it is built with
 
-**Project:** Polyglot Engine  
-**Category:** Language Technology / Natural Language Processing  
-**Language:** Python  
-**Interface:** Streamlit
+| Part | What it does |
+|---|---|
+| [Python](https://www.python.org/) | The language the app is written in |
+| [Streamlit](https://streamlit.io/) | Turns the Python file into a web page |
+| [deep-translator](https://pypi.org/project/deep-translator/) | Sends text to Google Translate |
+| [gTTS](https://pypi.org/project/gTTS/) | Makes speech from text |
+
+## Project files
+
+```text
+Polyglot-Engine/
+├── translator_app.py   # The whole app
+├── requirements.txt    # Exact package versions
+├── docs/screenshot.png # The picture at the top of this page
+├── LICENSE
+└── README.md
+```
+
+## Ideas for what to build next
+
+- Make the voice match the target language.
+- Detect the source language automatically.
+- Add more languages.
+- Add a button to download the audio file.
+
+## License
+
+Polyglot Engine is released under the [MIT License](LICENSE).
